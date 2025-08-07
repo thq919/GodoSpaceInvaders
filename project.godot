@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="SpaceInvadersGodo"
+run/main_scene="uid://deulr88dodl83"
+config/features=PackedStringArray("4.4", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Events="*res://core/Events.cs"
+Globals="*res://core/Globals.cs"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
+
+[dotnet]
+
+project/assembly_name="SpaceInvadersGodo"
+
+[layer_names]
+
+2d_physics/layer_1="enviroment"
+2d_physics/layer_2="space_ship"
+2d_physics/layer_3="enemy"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=3

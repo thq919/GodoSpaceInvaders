@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://wm4o43sg4ve1"]
+
+[ext_resource type="Texture2D" uid="uid://g7see83julk4" path="res://assets/player.png" id="1_2pldo"]
+[ext_resource type="Script" uid="uid://d0vchlp17ssg1" path="res://elements/LivePoint.cs" id="2_47k0k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dakft"]
+atlas = ExtResource("1_2pldo")
+region = Rect2(0, 0, 48, 48)
+
+[node name="LivePoint" type="TextureRect"]
+custom_minimum_size = Vector2(50, 32)
+texture = SubResource("AtlasTexture_dakft")
+expand_mode = 1
+stretch_mode = 1
+script = ExtResource("2_47k0k")

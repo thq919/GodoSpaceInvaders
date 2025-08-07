@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://deulr88dodl83"]
+
+[ext_resource type="Texture2D" uid="uid://binsoist0jr5h" path="res://assets/background.png" id="1_4fuuu"]
+[ext_resource type="PackedScene" uid="uid://c2uv86fecjqyu" path="res://elements/player.tscn" id="2_dxrkv"]
+[ext_resource type="PackedScene" uid="uid://qolmeai7gi3g" path="res://elements/wall.tscn" id="3_dakft"]
+[ext_resource type="PackedScene" uid="uid://83dojf1ltcmm" path="res://elements/enemy_group.tscn" id="4_4fuuu"]
+[ext_resource type="PackedScene" uid="uid://dqvw6eck2us1f" path="res://elements/hud.tscn" id="5_dxrkv"]
+
+[node name="Game" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="CanvasLayer" instance=ExtResource("5_dxrkv")]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(1.77778, 0.5625)
+texture = ExtResource("1_4fuuu")
+region_enabled = true
+region_rect = Rect2(0, 0, 648, 1152)
+
+[node name="player" parent="." instance=ExtResource("2_dxrkv")]
+position = Vector2(541, 557)
+
+[node name="Wall" parent="." instance=ExtResource("3_dakft")]
+position = Vector2(542, 868)
+
+[node name="Wall2" parent="." instance=ExtResource("3_dakft")]
+position = Vector2(541, 557)
+
+[node name="Wall3" parent="." instance=ExtResource("3_dakft")]
+position = Vector2(1676, 862)
+
+[node name="Wall4" parent="." instance=ExtResource("3_dakft")]
+position = Vector2(1676, 555)
+
+[node name="EnemyGroup" parent="." instance=ExtResource("4_4fuuu")]
+position = Vector2(550, 272)

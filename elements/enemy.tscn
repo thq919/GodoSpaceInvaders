@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://1ne04fdqhtty"]
+
+[ext_resource type="Script" uid="uid://b00aeodofdjt" path="res://elements/Enemy.cs" id="1_btx3p"]
+[ext_resource type="Texture2D" uid="uid://dp47nh6vwtpgb" path="res://assets/enemy.png" id="1_jl78b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btx3p"]
+atlas = ExtResource("1_jl78b")
+region = Rect2(0, 0, 50, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxutw"]
+atlas = ExtResource("1_jl78b")
+region = Rect2(0, 0, 50, 43)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_88sqy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btx3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxutw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wgbob"]
+radius = 26.0192
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_btx3p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_88sqy")
+frame_progress = 0.781184
+offset = Vector2(1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -5)
+shape = SubResource("CircleShape2D_wgbob")
+
+[node name="RayCastBottom" type="RayCast2D" parent="."]
+target_position = Vector2(0, 27)
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+target_position = Vector2(32, 0)
+
+[node name="RayCastTop" type="RayCast2D" parent="."]
+target_position = Vector2(0, -37)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-30, 0)

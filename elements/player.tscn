@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2uv86fecjqyu"]
+
+[ext_resource type="Texture2D" uid="uid://g7see83julk4" path="res://assets/player.png" id="1_5urir"]
+[ext_resource type="Script" uid="uid://5t2teao3sstn" path="res://elements/Player.cs" id="1_sf2tj"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pb7b2"]
+radius = 28.0
+height = 56.0
+
+[node name="player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_sf2tj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_5urir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_pb7b2")

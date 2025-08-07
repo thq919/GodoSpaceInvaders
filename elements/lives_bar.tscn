@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnxy0e1vklita"]
+
+[ext_resource type="Script" uid="uid://dknwcbyt71ktp" path="res://elements/LivesBar.cs" id="1_qdjif"]
+[ext_resource type="PackedScene" uid="uid://wm4o43sg4ve1" path="res://elements/live_point.tscn" id="2_0xuff"]
+
+[node name="LivesBar" type="HBoxContainer"]
+script = ExtResource("1_qdjif")
+
+[node name="LivePoint" parent="." instance=ExtResource("2_0xuff")]
+layout_mode = 2

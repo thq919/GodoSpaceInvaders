@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://dywxjfe7b8ho1"]
+
+[ext_resource type="Texture2D" uid="uid://dpmf0vdyuwrs3" path="res://assets/bullet.png" id="1_582e3"]
+[ext_resource type="Script" uid="uid://vi4wbhpulmb2" path="res://elements/Rocker.cs" id="1_hfupq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfupq"]
+atlas = ExtResource("1_582e3")
+region = Rect2(0, 0, 15, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ag3u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfupq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7fjwg"]
+radius = 8.0
+
+[node name="Rocket" type="CharacterBody2D"]
+top_level = true
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_hfupq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4ag3u")
+frame_progress = 0.00583435
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_7fjwg")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+scale = Vector2(0.8, 1.5)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

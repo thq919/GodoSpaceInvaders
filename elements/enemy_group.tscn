@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://83dojf1ltcmm"]
+
+[ext_resource type="Script" uid="uid://e6shqadllwvj" path="res://elements/EnemyGroup.cs" id="1_ce6lq"]
+[ext_resource type="PackedScene" uid="uid://1ne04fdqhtty" path="res://elements/enemy.tscn" id="2_e82vd"]
+
+[node name="EnemyGroup" type="Node2D" groups=["enemy_group"]]
+rotation = -2.70046
+script = ExtResource("1_ce6lq")
+
+[node name="Enemy" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(150.23, 23.0657)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy2" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(51.8154, 62.898)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy3" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(96.2195, 156.942)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy4" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(-33.8646, 113.306)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy5" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(137.149, -91.2973)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy6" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(54.2823, -46.6415)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy7" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(-33.9091, -3.89495)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="Enemy8" parent="." instance=ExtResource("2_e82vd")]
+position = Vector2(-128.003, 42.7446)
+rotation = -3.5884
+slide_on_ceiling = false
+
+[node name="BlockTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="ShotTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]
